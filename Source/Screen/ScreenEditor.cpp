@@ -1,7 +1,11 @@
 #include "ScreenEditor.h"
 #include "App.h"
 #include "../Platform/JuceFiles.h"
-#include "../Platform/MacFloppy.h"
+#if JUCE_MAC
+ #include "../Platform/MacFloppy.h"
+#else
+ #include "../Platform/UnavailableFloppy.h"
+#endif
 #include "../Platform/HdOptions.h"
 #include "../Version.h"
 #include "../Platform/MidiLinkUi.h"
@@ -18,7 +22,11 @@ void installServices()
     done = true;
     auto& a = s5::App::get();
     a.files = std::make_unique<s5::JuceFiles>();
+   #if JUCE_MAC
     a.drive = std::make_unique<s5::MacFloppy>();
+   #else
+    a.drive = std::make_unique<s5::UnavailableFloppy>();
+   #endif
     s5::initMidiLink();
     s760::initMidiLink760();
     s5::initHdSettings();                      // hard disk images of the SCSI IDs (Options menu)

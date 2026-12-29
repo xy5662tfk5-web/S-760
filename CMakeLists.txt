@@ -69,7 +69,6 @@ target_sources(S5Sampler PRIVATE
     Source/Data/HdImage.cpp
     Source/Data/BlockOps.cpp
     Source/Engine/Engine.cpp
-    Source/Platform/MacFloppy.cpp
     Source/Platform/HdOptions.cpp
     Source/Platform/MidiLink.cpp
     Source/Platform/MidiLink760.cpp
@@ -98,3 +97,9 @@ target_link_libraries(S5Sampler
         juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags
 )
+
+# Raw USB floppy access uses diskutil/osascript and is macOS-only.
+# Windows uses file-image import/export through JUCE's native dialogs.
+if(APPLE)
+    target_sources(S5Sampler PRIVATE Source/Platform/MacFloppy.cpp)
+endif()

@@ -1,0 +1,47 @@
+name: Windows x64 VST3
+
+on:
+  push:
+    branches:
+      - main
+      - windows/vst3-port
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-vst3:
+    name: Build S-mulator VST3 (Windows x64)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Configure with Visual Studio 2022 x64
+        run: cmake -S . -B build -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VST3
+        run: cmake --build build --config Release --target S5Sampler_VST3 --parallel 2
+
+      - name: Package VST3 bundle
+        shell: pwsh
+        run: |
+          $plugin = Get-ChildItem -Path build -Directory -Filter "S-mulator.vst3" -Recurse |
+            Select-Object -First 1
+          if (-not $plugin) {
+            Get-ChildItem -Path build -Recurse | Select-Object -First 100 FullName
+            throw "S-mulator.vst3 was not produced by the build."
+          }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Compress-Archive -Path $plugin.FullName -DestinationPath "dist/S-mulator-Windows-x64-VST3.zip" -Force
+          Get-FileHash "dist/S-mulator-Windows-x64-VST3.zip" -Algorithm SHA256
+
+      - name: Upload VST3 package
+        uses: actions/upload-artifact@v4
+        with:
+          name: S-mulator-Windows-x64-VST3
+          path: dist/S-mulator-Windows-x64-VST3.zip
+          if-no-files-found: error
+          retention-days: 30

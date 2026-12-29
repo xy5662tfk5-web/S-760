@@ -1,5 +1,18 @@
 # S-mulator
 
+## Windows (64-bit VST3)
+
+The Windows build is a 64-bit VST3 instrument for **FL Studio, Cubase and REAPER**.
+Download the `S-mulator-Windows-x64-VST3.zip` artifact from the **Windows x64 VST3** workflow in the repository's Actions tab.
+Extract the `S-mulator.vst3` folder into:
+
+```text
+C:\Program Files\Common Files\VST3
+```
+
+Restart the DAW and rescan VST3 plug-ins. The plug-in uses the same S-550 / S-760 engine and editor as the macOS version.
+Physical USB floppy access is not available in the Windows build; load and save floppy / hard-disk / CD images through the plug-in's file dialogs.
+
 An emulation of the **Roland S-550** and **Roland S-760** samplers as a plug-in (VST3, Audio Unit) and standalone app for macOS.
 The screen is a pixel-exact copy of the original monitor screens, so you operate it the way you would operate the real machine
 (manual in hand, pages and menus in the same places). Switch between the two machines in **Options > System**.

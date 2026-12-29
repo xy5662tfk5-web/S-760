@@ -8,7 +8,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: windows-vst3-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   windows-vst3:
@@ -45,3 +49,19 @@ jobs:
           path: dist/S-mulator-Windows-x64-VST3.zip
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish Windows VST3 preview release
+        if: github.ref == 'refs/heads/windows/vst3-port'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-vst3-latest
+          name: S-mulator Windows x64 VST3 (preview)
+          body: |
+            Windows x64 VST3 build for FL Studio, Cubase and REAPER.
+            Extract S-mulator.vst3 into C:\\Program Files\\Common Files\\VST3.
+            Physical USB floppy access is not supported; disk-image file operations are available.
+          target_commitish: windows/vst3-port
+          prerelease: true
+          make_latest: false
+          files: dist/S-mulator-Windows-x64-VST3.zip
+          fail_on_unmatched_files: true

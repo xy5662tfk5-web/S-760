@@ -1,6 +1,6 @@
 # Must be set before project() so the macOS build becomes a universal binary.
 # These settings are macOS-only; never pass Apple architecture flags to Windows generators.
-if(APPLE)
+if(CMAKE_HOST_APPLE)
     set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Build architectures for macOS")
     set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Minimum macOS version")
 endif()

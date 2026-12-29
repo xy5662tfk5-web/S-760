@@ -1,8 +1,9 @@
-# Must be set before project() so the macOS build becomes a universal binary
-# (Apple Silicon + Intel). Cubase on Apple Silicon needs the arm64 slice,
-# Cubase running under Rosetta needs x86_64.
-set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Build architectures for macOS")
-set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Minimum macOS version")
+# Must be set before project() so the macOS build becomes a universal binary.
+# These settings are macOS-only; never pass Apple architecture flags to Windows generators.
+if(APPLE)
+    set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Build architectures for macOS")
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Minimum macOS version")
+endif()
 
 cmake_minimum_required(VERSION 3.22)
 project(S5Sampler VERSION 0.1.0 LANGUAGES C CXX)
